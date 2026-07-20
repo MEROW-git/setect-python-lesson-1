@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   </head>
   <body>
-    <main class="page">
+    <main class="home-page">
       <section class="welcome" aria-label="Flask welcome message">
         <img
           class="flask-logo"
@@ -16,6 +16,7 @@
         >
         <h1>Hello Flask Framework</h1>
         <p>Your first Flask lab is running successfully.</p>
+        <a class="button" href="{{ url_for('products') }}">View Products</a>
       </section>
     </main>
   </body>
