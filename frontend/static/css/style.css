@@ -312,6 +312,71 @@ body {
   font-weight: 700;
 }
 
+.table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 78px;
+}
+
+.table-actions form { margin: 0; }
+
+.table-actions .btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e9e9ef;
+}
+
+.empty-state {
+  padding: 48px 20px !important;
+  color: #878b98 !important;
+  text-align: center;
+}
+
+.form-panel { max-width: 900px; }
+
+.form-control,
+.input-group-text {
+  min-height: 46px;
+  border-color: #dedfe6;
+}
+
+.form-control:focus {
+  border-color: #b989f6;
+  box-shadow: 0 0 0 .2rem rgba(155, 77, 255, .12);
+}
+
+.form-control[readonly] { background: #f3f4f7; }
+
+.dashboard-card-header {
+  min-height: 88px;
+  padding: 18px 24px;
+  border-bottom-color: #ededf2;
+}
+
+.product-link {
+  color: #2f3240;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.product-link:hover { color: var(--purple-dark); }
+
+.stock-list {
+  display: grid;
+  gap: 22px;
+}
+
+.stock-list .progress {
+  height: 8px;
+  background: #ececf2;
+}
+
+.stock-list .progress-bar { background: var(--purple); }
+
 .card { border-radius: 8px; }
 .offcanvas { width: min(310px, 86vw) !important; }
 
@@ -324,6 +389,8 @@ body {
   .content-area { padding: 20px 12px; }
   .page-heading { align-items: stretch !important; }
   .page-heading .btn { width: 100%; }
+  .page-heading > .d-flex { width: 100%; }
+  .page-heading > .d-flex .btn { flex: 1 1 100%; }
   .home-hero { padding-top: 36px; }
   .hero-logo-wrap { width: 140px; height: 140px; }
   .flask-logo { width: 82px; }

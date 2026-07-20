@@ -29,37 +29,49 @@
   <div class="row g-4">
     <div class="col-12 col-xl-8">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-body p-3 p-sm-4">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-            <h2 class="h5 fw-bold mb-0">Visit And Sales Statistics</h2>
-            <div class="chart-legend small text-secondary">
-              <span class="dot dot-purple"></span>CHN
-              <span class="dot dot-cyan"></span>USA
-              <span class="dot dot-pink"></span>UK
-            </div>
+        <div class="card-header dashboard-card-header bg-white d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Database Inventory</h2>
+            <p class="small text-secondary mb-0">Live records from SQLite</p>
           </div>
-          <div class="chart-bars" aria-label="Visit and sales bar chart">
-            {% for heights in [(38,78,52), (21,72,48), (87,44,62), (34,68,58), (52,82,37), (43,61,76)] %}
-              <div class="bar-group">
-                <span class="bar-purple" style="height: {{ heights[0] }}%"></span>
-                <span class="bar-cyan" style="height: {{ heights[1] }}%"></span>
-                <span class="bar-pink" style="height: {{ heights[2] }}%"></span>
-              </div>
-            {% endfor %}
-          </div>
+          <a class="btn btn-sm btn-purple" href="{{ url_for('add_product') }}"><i class="bi bi-plus-lg me-1"></i>Add Product</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th class="text-end">Value</th></tr></thead>
+            <tbody>
+              {% for product in products %}
+                <tr>
+                  <td><a class="product-link" href="{{ url_for('edit_product', product_id=product.id) }}">{{ product.name }}</a><div class="small text-secondary">ID {{ product.id }}</div></td>
+                  <td>&#36;{{ "%.2f"|format(product.price) }}</td>
+                  <td>{{ product.quantity }}</td>
+                  <td class="text-end fw-semibold">&#36;{{ "%.2f"|format(product.amount) }}</td>
+                </tr>
+              {% else %}
+                <tr><td class="empty-state" colspan="4">No products in the database.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
     <div class="col-12 col-xl-4">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-body p-3 p-sm-4">
-          <h2 class="h5 fw-bold mb-4">Traffic Sources</h2>
-          <div class="donut mx-auto mb-4" role="img" aria-label="Traffic sources donut chart"></div>
-          <ul class="list-unstyled small text-secondary mb-0">
-            <li class="mb-2"><span class="legend bg-info"></span> Search Engines 30%</li>
-            <li class="mb-2"><span class="legend bg-success"></span> Direct Click 30%</li>
-            <li><span class="legend bg-danger"></span> Bookmarks Click 40%</li>
-          </ul>
+        <div class="card-body p-4">
+          <h2 class="h5 fw-bold mb-1">Stock Levels</h2>
+          <p class="small text-secondary mb-4">Quantity by product</p>
+          <div class="stock-list">
+            {% for product in products %}
+              <div>
+                <div class="d-flex justify-content-between small mb-2"><span class="fw-semibold">{{ product.name }}</span><span class="text-secondary">{{ product.quantity }}</span></div>
+                <div class="progress" role="progressbar" aria-label="{{ product.name }} stock" aria-valuenow="{{ product.quantity }}" aria-valuemin="0">
+                  <div class="progress-bar" style="width: {{ product.stock_percent }}%"></div>
+                </div>
+              </div>
+            {% else %}
+              <p class="text-secondary mb-0">No stock data available.</p>
+            {% endfor %}
+          </div>
         </div>
       </div>
     </div>
