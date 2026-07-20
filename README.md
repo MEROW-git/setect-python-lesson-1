@@ -1,59 +1,57 @@
 ﻿# Flask Bootstrap Labs
 
-A small Flask project with backend code in `backend` and frontend files in `frontend`. The app now includes Bootstrap on every page.
+A Flask and Bootstrap project with backend code in the backend folder and frontend files in the frontend folder. Product data is fetched from a SQLite database.
 
 ## Project Structure
 
-```text
+~~~text
 SU15/
-|-- backend/
-|   |-- __init__.py
-|   `-- app.py
-|-- frontend/
-|   |-- static/
-|   |   |-- css/
-|   |   |   `-- style.css
-|   |   `-- img/
-|   |       `-- flask-logo.svg
-|   `-- templates/
-|       |-- base.html
-|       |-- dashboard.html
-|       |-- index.html
-|       `-- products.html
-|-- python.py
-|-- requirements.txt
-|-- .gitignore
-`-- README.md
-```
++-- backend/
+|   +-- __init__.py
+|   +-- app.py
+|   +-- database.py
+|   +-- schema.sql
++-- frontend/
+|   +-- static/
+|   |   +-- css/style.css
+|   |   +-- img/flask-logo.svg
+|   +-- templates/
+|       +-- base.html
+|       +-- dashboard.html
+|       +-- index.html
+|       +-- products.html
+|       +-- sidebar.html
++-- python.py
++-- requirements.txt
++-- .gitignore
++-- README.md
+~~~
 
 ## Setup
 
 Install the project dependency:
 
-```powershell
+~~~powershell
 python -m pip install -r requirements.txt
-```
+~~~
 
 ## Run
 
 Start the Flask app:
 
-```powershell
+~~~powershell
 python python.py
-```
+~~~
 
-Then open this link in your browser:
-
-```text
-http://127.0.0.1:5000
-```
+Then open http://127.0.0.1:5000.
 
 ## Pages
 
-```text
+~~~text
 /           Home page with Flask logo
 /dashboard  Bootstrap dashboard page
-/products   Bootstrap product list table
-```
+/products   Product list fetched from SQLite
+~~~
 
-All pages use the shared Bootstrap layout in `frontend/templates/base.html`.
+All pages use the shared Bootstrap layout in frontend/templates/base.html.
+The app automatically creates and seeds backend/products.db the first time it runs.

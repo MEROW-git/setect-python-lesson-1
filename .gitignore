@@ -9,9 +9,11 @@ venv/
 env/
 ENV/
 
-# Flask
+# Flask and SQLite
 instance/
 .webassets-cache
+*.db
+*.db-journal
 
 # Environment files
 .env
