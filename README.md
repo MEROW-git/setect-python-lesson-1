@@ -1,6 +1,6 @@
-﻿# First Flask Lab
+﻿# Flask Bootstrap Labs
 
-A small starter project using the Flask framework. When you run `python.py`, Flask starts a local web server and shows a page with the message `Hello Flask Framework` and a Flask logo.
+A small Flask project with backend code in `backend` and frontend files in `frontend`. The app now includes Bootstrap on every page.
 
 ## Project Structure
 
@@ -16,7 +16,10 @@ SU15/
 |   |   `-- img/
 |   |       `-- flask-logo.svg
 |   `-- templates/
-|       `-- index.html
+|       |-- base.html
+|       |-- dashboard.html
+|       |-- index.html
+|       `-- products.html
 |-- python.py
 |-- requirements.txt
 |-- .gitignore
@@ -45,12 +48,12 @@ Then open this link in your browser:
 http://127.0.0.1:5000
 ```
 
-## Expected Result
-
-The web page should display:
+## Pages
 
 ```text
-Hello Flask Framework
+/           Home page with Flask logo
+/dashboard  Bootstrap dashboard page
+/products   Bootstrap product list table
 ```
 
-It should also show the Flask logo above the text.
+All pages use the shared Bootstrap layout in `frontend/templates/base.html`.

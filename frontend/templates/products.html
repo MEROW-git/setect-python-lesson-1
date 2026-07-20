@@ -1,40 +1,36 @@
-﻿<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Product Lists</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  </head>
-  <body>
-    <main class="products-page">
-      <section class="product-list" aria-label="Product list">
-        <a class="back-link" href="{{ url_for('home') }}">Back Home</a>
-        <h1>Product Lists</h1>
+﻿{% extends "base.html" %}
+{% block title %}Product Lists{% endblock %}
+{% block content %}
+  <div class="page-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Product Lists</h1>
+      <p class="text-secondary mb-0">Simple product table rendered by Flask.</p>
+    </div>
+    <a class="btn btn-outline-purple" href="{{ url_for('dashboard') }}"><i class="bi bi-arrow-left me-2"></i>Back Dashboard</a>
+  </div>
 
-        <table>
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Quantity</th>
-              <th>Amount</th>
+              <th>ID</th><th>Name</th><th>Price</th><th>Quantity</th><th class="text-end">Amount</th>
             </tr>
           </thead>
           <tbody>
             {% for product in products %}
               <tr>
-                <td>{{ product.id }}</td>
-                <td>{{ product.name }}</td>
-                <td>${{ "%.2f"|format(product.price) }}</td>
+                <td><span class="product-id">{{ product.id }}</span></td>
+                <td class="fw-semibold">{{ product.name }}</td>
+                <td>&#36;{{ "%.2f"|format(product.price) }}</td>
                 <td>{{ product.quantity }}</td>
-                <td>${{ "%.2f"|format(product.amount) }}</td>
+                <td class="text-end fw-semibold">&#36;{{ "%.2f"|format(product.amount) }}</td>
               </tr>
             {% endfor %}
           </tbody>
         </table>
-      </section>
-    </main>
-  </body>
-</html>
+      </div>
+    </div>
+  </div>
+{% endblock %}

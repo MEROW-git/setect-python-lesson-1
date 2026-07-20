@@ -1,23 +1,16 @@
-﻿<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello Flask Framework</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  </head>
-  <body>
-    <main class="home-page">
-      <section class="welcome" aria-label="Flask welcome message">
-        <img
-          class="flask-logo"
-          src="{{ url_for('static', filename='img/flask-logo.svg') }}"
-          alt="Flask logo"
-        >
-        <h1>Hello Flask Framework</h1>
-        <p>Your first Flask lab is running successfully.</p>
-        <a class="button" href="{{ url_for('products') }}">View Products</a>
-      </section>
-    </main>
-  </body>
-</html>
+﻿{% extends "base.html" %}
+{% block title %}Hello Flask Framework{% endblock %}
+{% block content %}
+  <section class="home-hero text-center mx-auto">
+    <div class="hero-logo-wrap mx-auto mb-4">
+      <img class="flask-logo" src="{{ url_for('static', filename='img/flask-logo.svg') }}" alt="Flask logo">
+    </div>
+    <span class="badge rounded-pill text-bg-light border mb-3">Flask + Bootstrap Lab</span>
+    <h1 class="display-5 fw-bold">Hello Flask Framework</h1>
+    <p class="lead text-secondary mb-4">Your first Flask lab is running successfully with Bootstrap.</p>
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+      <a class="btn btn-purple btn-lg" href="{{ url_for('dashboard') }}"><i class="bi bi-grid-1x2-fill me-2"></i>Open Dashboard</a>
+      <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('products') }}"><i class="bi bi-table me-2"></i>View Products</a>
+    </div>
+  </section>
+{% endblock %}

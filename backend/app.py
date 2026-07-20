@@ -13,13 +13,7 @@ app = Flask(
 )
 
 
-@app.route("/")
-def home():
-    return render_template("index.html")
-
-
-@app.route("/products")
-def products():
+def get_products():
     product_list = [
         {"id": "001", "name": "Fanta", "price": 100, "quantity": 10},
         {"id": "002", "name": "Coca", "price": 200, "quantity": 20},
@@ -32,4 +26,24 @@ def products():
     for product in product_list:
         product["amount"] = product["price"] * product["quantity"]
 
-    return render_template("products.html", products=product_list)
+    return product_list
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route("/dashboard")
+def dashboard():
+    stats = [
+        {"title": "Weekly Sales", "value": "$ 15,0000", "note": "Increased by 60%", "style": "sales"},
+        {"title": "Weekly Orders", "value": "45,6334", "note": "Decreased by 10%", "style": "orders"},
+        {"title": "Visitors Online", "value": "95,5741", "note": "Increased by 5%", "style": "visitors"},
+    ]
+    return render_template("dashboard.html", stats=stats)
+
+
+@app.route("/products")
+def products():
+    return render_template("products.html", products=get_products())

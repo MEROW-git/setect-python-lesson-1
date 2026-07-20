@@ -1,0 +1,67 @@
+﻿{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <div class="page-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <p class="page-kicker mb-1"><i class="bi bi-house-door-fill"></i> Overview</p>
+      <h1 class="h3 fw-bold mb-0">Dashboard</h1>
+    </div>
+    <a class="btn btn-outline-purple" href="{{ url_for('products') }}"><i class="bi bi-table me-2"></i>Product List</a>
+  </div>
+
+  <div class="row g-4 mb-4">
+    {% for stat in stats %}
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="stat-card stat-{{ stat.style }} text-white shadow-sm h-100">
+          <div class="d-flex justify-content-between align-items-start position-relative z-1">
+            <div>
+              <div class="small fw-semibold mb-2">{{ stat.title }}</div>
+              <div class="fs-3 fw-bold">{{ stat.value }}</div>
+            </div>
+            <i class="bi {{ 'bi-graph-up-arrow' if stat.style == 'sales' else 'bi-bookmark' if stat.style == 'orders' else 'bi-gem' }} stat-icon"></i>
+          </div>
+          <div class="small fw-semibold mt-4 position-relative z-1">{{ stat.note }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-xl-8">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body p-3 p-sm-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <h2 class="h5 fw-bold mb-0">Visit And Sales Statistics</h2>
+            <div class="chart-legend small text-secondary">
+              <span class="dot dot-purple"></span>CHN
+              <span class="dot dot-cyan"></span>USA
+              <span class="dot dot-pink"></span>UK
+            </div>
+          </div>
+          <div class="chart-bars" aria-label="Visit and sales bar chart">
+            {% for heights in [(38,78,52), (21,72,48), (87,44,62), (34,68,58), (52,82,37), (43,61,76)] %}
+              <div class="bar-group">
+                <span class="bar-purple" style="height: {{ heights[0] }}%"></span>
+                <span class="bar-cyan" style="height: {{ heights[1] }}%"></span>
+                <span class="bar-pink" style="height: {{ heights[2] }}%"></span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-xl-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body p-3 p-sm-4">
+          <h2 class="h5 fw-bold mb-4">Traffic Sources</h2>
+          <div class="donut mx-auto mb-4" role="img" aria-label="Traffic sources donut chart"></div>
+          <ul class="list-unstyled small text-secondary mb-0">
+            <li class="mb-2"><span class="legend bg-info"></span> Search Engines 30%</li>
+            <li class="mb-2"><span class="legend bg-success"></span> Direct Click 30%</li>
+            <li><span class="legend bg-danger"></span> Bookmarks Click 40%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

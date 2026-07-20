@@ -1,0 +1,22 @@
+﻿<div class="profile d-flex align-items-center gap-3 p-4">
+  <div class="avatar flex-shrink-0">DF</div>
+  <div>
+    <div class="fw-semibold">David Flask</div>
+    <small class="text-secondary">Project Manager</small>
+  </div>
+</div>
+<nav class="sidebar-nav px-3" aria-label="Main navigation">
+  <a class="sidebar-link {{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">
+    <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+  </a>
+  <a class="sidebar-link {{ 'active' if request.endpoint == 'products' else '' }}" href="{{ url_for('products') }}">
+    <i class="bi bi-table"></i><span>Product List</span>
+  </a>
+  <a class="sidebar-link {{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">
+    <i class="bi bi-house-door-fill"></i><span>Home Page</span>
+  </a>
+  <p class="sidebar-label">Workspace</p>
+  <span class="sidebar-link muted"><i class="bi bi-ui-checks-grid"></i><span>UI Elements</span></span>
+  <span class="sidebar-link muted"><i class="bi bi-bar-chart-fill"></i><span>Charts</span></span>
+  <span class="sidebar-link muted"><i class="bi bi-file-earmark-text"></i><span>Documentation</span></span>
+</nav>
