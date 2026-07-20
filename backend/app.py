@@ -1,9 +1,8 @@
 ﻿from pathlib import Path
 
 import os
-import sqlite3
-
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
+from pymysql.err import IntegrityError
 
 from backend.database import (
     create_product,
@@ -11,7 +10,6 @@ from backend.database import (
     fetch_dashboard_summary,
     fetch_product,
     fetch_products,
-    initialize_database,
     update_product,
 )
 
@@ -25,9 +23,6 @@ app = Flask(
     static_folder=str(FRONTEND_DIR / "static"),
 )
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "flask-crud-lab-dev-key")
-
-initialize_database()
-
 
 @app.route("/")
 def home():
@@ -43,7 +38,7 @@ def dashboard():
         product["stock_percent"] = round(product["quantity"] / max_quantity * 100)
     stats = [
         {"title": "Inventory Value", "value": f"${summary['inventory_value']:,.2f}", "note": "Calculated from price x quantity", "style": "sales"},
-        {"title": "Products", "value": f"{summary['product_count']:,}", "note": "Products stored in SQLite", "style": "orders"},
+        {"title": "Products", "value": f"{summary['product_count']:,}", "note": "Products stored in MySQL", "style": "orders"},
         {"title": "Units In Stock", "value": f"{summary['total_quantity']:,}", "note": "Total available quantity", "style": "visitors"},
     ]
     return render_template("dashboard.html", stats=stats, products=inventory)
@@ -96,7 +91,7 @@ def add_product():
         if not errors:
             try:
                 create_product(values["id"], values["name"], price, quantity)
-            except sqlite3.IntegrityError:
+            except IntegrityError:
                 errors.append("That product ID already exists.")
             else:
                 flash("Product added successfully.", "success")

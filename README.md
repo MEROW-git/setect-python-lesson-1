@@ -1,6 +1,6 @@
 ﻿# Flask Bootstrap Labs
 
-A Flask and Bootstrap project with backend code in the backend folder and frontend files in the frontend folder. Product data is managed with full SQLite CRUD operations.
+A Flask and Bootstrap project with backend code in the backend folder and frontend files in the frontend folder. Product data is managed with full MySQL CRUD operations.
 
 ## Project Structure
 
@@ -50,11 +50,11 @@ Then open http://127.0.0.1:5000.
 
 ~~~text
 /           Home page with Flask logo
-/dashboard  Live SQLite inventory dashboard
+/dashboard  Live MySQL inventory dashboard
 /products   View and delete products
 /products/add               Add a product
 /products/PRODUCT_ID/edit   Edit and update a product
 ~~~
 
 All pages use the shared Bootstrap layout in frontend/templates/base.html.
-The app automatically creates and seeds backend/products.db the first time it runs.
+Copy `.env.example` to `.env` and add the MySQL connection values. The app automatically creates and seeds the `products` table in the configured database when it starts.
