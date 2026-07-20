@@ -1,0 +1,22 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello Flask Framework</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="welcome" aria-label="Flask welcome message">
+        <img
+          class="flask-logo"
+          src="{{ url_for('static', filename='img/flask-logo.svg') }}"
+          alt="Flask logo"
+        >
+        <h1>Hello Flask Framework</h1>
+        <p>Your first Flask lab is running successfully.</p>
+      </section>
+    </main>
+  </body>
+</html>
